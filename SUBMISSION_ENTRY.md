@@ -61,7 +61,7 @@ QNX is the right OS to fix all three. A resource manager learns when a client di
 ## Accomplishments that we're proud of
 
 - Killing the controlling process mid-dance makes the servos settle gently instead of freezing. The kernel's connection cleanup is turned directly into a mechanical safety behaviour.
-- 20 ns pulse resolution and a measured 1 kHz loop on a real Pi 5, from a driver of about 1,500 lines.
+- 20 ns pulse resolution and a measured 1 kHz loop on a real Pi 5, from a driver of about 2,000 lines of C.
 - The same binary runs on real hardware or in a VM, with the backend chosen at start-up.
 
 ## What we learned
