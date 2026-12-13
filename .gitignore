@@ -1,0 +1,5 @@
+build/
+image/
+video/work/
+video/out/build/
+*.o
