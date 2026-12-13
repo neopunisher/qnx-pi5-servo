@@ -1,0 +1,6 @@
+# mkqnx6fsimg buildfile lines appended to the QNX system partition (/system).
+# @ROOT@ is substituted by image-cfg/make-image.sh.
+[uid=0 gid=0 perms=0755] bin/pwm-rp1d=@ROOT@/build/x86_64/pwm-rp1d
+[uid=0 gid=0 perms=0755] bin/servoctl=@ROOT@/build/x86_64/servoctl
+[uid=0 gid=0 perms=0755] bin/servo-dance=@ROOT@/build/x86_64/servo-dance
+[uid=0 gid=0 perms=0755] bin/cpuhog=@ROOT@/build/x86_64/cpuhog

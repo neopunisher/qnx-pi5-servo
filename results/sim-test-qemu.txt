@@ -1,0 +1,54 @@
+--- 1. shell write, no lease: persists after the writer closes
+PASS  ch0 reached 2200 us
+--- 2. kill -9 a client that holds ch1 mid-sweep -> glide to safe (1500)
+ch1 on  held  target  1966.0 us  pos  2238.2 us  vel    380.0 us/s  duty  111908  trips 0  (pid 1351703)
+PASS  ch1 held by sweeper
+PASS  other client gets EBUSY
+after kill -9:
+ch1 on  free  target  1500.0 us  pos  2246.4 us  vel    212.0 us/s  duty  112318  trips 1
+ch1 on  free  target  1500.0 us  pos  1500.0 us  vel      0.0 us/s  duty   75000  trips 1
+PASS  ch1 back at safe 1500
+PASS  ch1 lease dropped
+--- 3. SIGSTOP the holder -> watchdog (300 ms) trips
+ch2 on  held  target  1500.0 us  pos  1500.0 us  vel      0.0 us/s  duty   75000  trips 1  (pid 1478679)
+PASS  ch2 at safe after watchdog
+--- 4. choreography, 4 servos, 6 s
+servo-dance: pid 1548311, pattern wave, channels 0xf, 50 Hz setpoints
+ch0 on  held  target  2061.5 us  pos  1984.6 us  vel    963.4 us/s  duty   99232  trips 0  (pid 1548311)
+ch1 on  held  target  1472.4 us  pos  1339.0 us  vel   1268.0 us/s  duty   66952  trips 1  (pid 1548311)
+ch2 on  held  target   921.4 us  pos   914.6 us  vel    289.3 us/s  duty   45729  trips 2  (pid 1548311)
+ch3 on  held  target  1170.0 us  pos  1321.1 us  vel  -1349.5 us/s  duty   66055  trips 0  (pid 1548311)
+servo-dance: done, 286 setpoint frames
+--- 5. loop timing under CPU hog (SCHED_RR 30, all CPUs, 15 s)
+backend      sim
+rate         1000 Hz (period 1000 us), SCHED_FIFO prio 60
+uptime       29.1 s
+cycles       14992
+missed       6  (wake latency + exec > 500 us)
+skipped      28  (whole periods lost)
+latency      min 15.1  avg 19.4  max 769.7 us
+exec max     52.6 us
+duty writes  34532
+watchdog     300 ms, trips 1
+lease drops  2  (holder closed/died)
+histogram    (wake latency, cycles)
+  <     16 us  6
+  <     32 us  14833
+  <     64 us  76
+  <    128 us  24
+  <    256 us  19
+  <    512 us  28
+  <   1024 us  6
+cycles 14993  missed 6  skipped 28  lat min/avg/max 15.1/19.4/769.7 us  exec max 52.6 us  watchdog trips 1  lease drops 2
+--- pulses that reached the virtual pins (first lines of /tmp/pins.csv):
+t_ns,ch,duty_counts,pulse_us
+76017008114,0,75000,1500.000
+76017008114,1,75000,1500.000
+76017008114,2,75000,1500.000
+76017008114,3,75000,1500.000
+... 3271 lines
+--- daemon log
+pwm-rp1d: backend sim, frame 20000 us (1000000 counts @ 50000000 Hz), /dev/servo/{ctl,stats,regs,0..3}
+pwm-rp1d: control loop up: 1000 Hz, SCHED_FIFO 60, deadline 500 us, TIMER_PRECISE, tick-aligned
+pwm-rp1d: pid 1351703 closed its fd while holding 1 channel(s) -> safe pose
+pwm-rp1d: pid 1478679 closed its fd while holding 1 channel(s) -> safe pose

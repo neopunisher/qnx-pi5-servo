@@ -341,7 +341,7 @@ static int fmt_chan(char *b, int len, unsigned i, const struct chan *c)
                     "ch%u gpio%d %-4s %-11s target=%7.1fus pos=%7.1fus vel=%8.1fus/s "
                     "duty=%u limits=%u..%u safe=%u trips=%u\n",
                     i, g_ctl.bc.gpio[i], c->enabled ? "on" : "off",
-                    c->owner ? "held" : (c->tripped ? "SAFE" : "free"), c->target_us,
+                    c->tripped ? "SAFE" : (c->owner ? "held" : "free"), c->target_us,
                     c->pub_pos, c->pub_vel, c->pub_duty, c->lim.min_us, c->lim.max_us,
                     c->lim.safe_us, c->safe_trips);
 }
@@ -522,6 +522,7 @@ static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, struct sv_ocb *o)
         if (!wr)
             return EBADF;
         struct servo_multi *m = data;
+        st = EOK;
         LOCK(); /* one lock: every channel lands in the same control cycle */
         for (unsigned i = 0; i < SERVO_MAX_CH; i++)
             if ((m->mask & (1u << i)) && ch_ok(i) && g_ctl.ch[i].owner && g_ctl.ch[i].owner != o)
