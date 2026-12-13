@@ -2,7 +2,7 @@
 
 Text to paste into the Devpost form. **Before submitting**, replace the
 `[[PI NUMBERS]]` with figures from the real Pi 5 run, then fill in
-`[[REPO URL]]` and `[[YOUTUBE URL]]`. The QEMU figures below come from
+`[[YOUTUBE URL]]`. The QEMU figures below come from
 `results/sim-test-qemu.txt` (Dec 13, 2026).
 
 ---
@@ -81,7 +81,7 @@ QNX SDP 8.0, QNX OS 8.0, qcc/GCC (aarch64le, x86_64), Raspberry Pi 5 (BCM2712 + 
 
 ## Links
 
-- Code: [[REPO URL]]
+- Code: https://github.com/neopunisher/qnx-pi5-servo
 - Video: [[YOUTUBE URL]]
 
 ## QNX evidence (where reviewers can verify the QNX connection)
